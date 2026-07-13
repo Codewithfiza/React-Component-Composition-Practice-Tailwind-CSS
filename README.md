@@ -1,16 +1,74 @@
-# React + Vite
+# React Component Composition Practice — Tailwind CSS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React + Tailwind CSS practice project focused on **component composition** and **props drilling** — taking a single UI design and breaking it down into smaller, reusable components that pass data down through multiple levels.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🎯 Purpose
 
-## React Compiler
+This isn't primarily a UI/UX exercise — it's a React fundamentals exercise. The goal was to practice:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Breaking a page into smaller, isolated components instead of one large one
+- Passing data (props) from a parent component down through several layers of children
+- Structuring a component tree that mirrors the actual UI hierarchy
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tech Stack
+
+- **React** (Vite)
+- **Tailwind CSS**
+- **Remix Icon** — icon library used instead of hardcoded SVGs
+
+---
+
+## 🧩 Component Structure
+
+```
+App
+ └── Section1
+      ├── LeftContent
+      │    ├── LeftText
+      │    └── Arrow
+      └── RightCard
+           └── RightCardContent
+```
+
+User/card data is defined once in `App.jsx` and passed down as props through each layer of the tree, rather than being duplicated or fetched separately in child components.
+
+---
+
+## ✨ Features
+
+- Dynamic data passed via props across multiple nested components
+- Reusable card component rendered from an array of data
+- Horizontally scrollable card section
+- Icons via Remix Icon
+
+---
+
+## ⚠️ Known Limitations
+
+- **Not responsive yet.** The layout is currently built and tested for desktop only — mobile and tablet breakpoints have not been implemented. This is a planned next step, not an oversight.
+
+---
+
+## 🚀 Getting Started
+
+```bash
+git clone <your-repo-url>
+cd tailwind-usage
+npm install
+npm run dev
+```
+
+---
+
+## 📚 What I Learned
+
+- How props flow from a top-level parent down through several nested children
+- How to decide where to "split" a UI into separate components
+- Practical use of Tailwind utility classes for layout and spacing
+
+---
+
